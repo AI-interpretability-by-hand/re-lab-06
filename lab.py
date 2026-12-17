@@ -5,10 +5,6 @@ from itertools import product
 from statistics import mean
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -32,8 +28,7 @@ def lab06(rng):
     for key, w in dict(x=[1, 0], y=[0, 1], DiM=[2, 2], Fisher=[.5, 8]).items():
         r = unit(w)
         results[key] = dict(accuracy=mean(y*dot(h, r) > 0 for h, y in data),
-                            # TODO gap_change · See README.md for the exercise.
-                            gap_change=todo("gap_change"))
+                            gap_change=mean(add(h, r)[0]-h[0] for h, _ in data))
     return results
 
 
